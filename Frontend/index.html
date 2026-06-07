@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Restaurante - Validação de Requisitos</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f7; margin: 0; padding: 20px; }
+        header { background: #333; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        h1 { margin: 0; font-size: 24px; }
+        .checklist { background: #fff; padding: 15px; border-radius: 8px; border-left: 5px solid #28a745; margin-bottom: 20px; }
+        .checklist h3 { margin-top: 0; }
+        .checklist ul { list-style: none; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+        .checklist li { background: #f8f9fa; padding: 10px; border-radius: 5px; font-size: 13px; border: 1px solid #ddd; }
+        .checklist b { color: #28a745; }
+
+        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .section { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-top: 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+        th { background-color: #f8f9fa; }
+        
+        button { background-color: #007bff; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #0056b3; }
+        
+        .form-group { margin-bottom: 15px; display: flex; gap: 10px; align-items: center; }
+        .form-group input { padding: 8px; border: 1px solid #ced4da; border-radius: 4px; flex: 1; }
+        
+        .status { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; text-transform: uppercase; }
+        .APPROVED { background-color: #d4edda; color: #155724; }
+        .REJECTED { background-color: #f8d7da; color: #721c24; }
+        .PENDING { background-color: #fff3cd; color: #856404; }
+
+        .api-info { font-size: 11px; color: #666; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sistema Restaurante - Microsserviços</h1>
+        <span>Status: <b>ONLINE</b></span>
+    </header>
+
+    <div class="checklist">
+        <h3>✅ Critérios de Avaliação Demonstrados:</h3>
+        <ul>
+            <li><b>1.</b> 3 Microsserviços (Product, Inventory, Order)</li>
+            <li><b>2a.</b> Busca Order ➔ Product (Dados do item)</li>
+            <li><b>2a.</b> Busca Order ➔ Inventory (Disponibilidade)</li>
+            <li><b>2b.</b> Alteração Order ➔ Inventory (Baixa de Estoque)</li>
+            <li><b>3.</b> .NET 8, EF Core, SQLite e REST</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <!-- SEÇÃO PRODUTOS -->
+        <div class="section">
+            <h2>1. Cardápio (ProductService)</h2>
+            <p class="api-info">Endpoint: GET http://localhost:5001/api/products</p>
+            <button onclick="carregarProdutos()">Atualizar Cardápio</button>
+            <table id="tabela-produtos">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Preço</th>
+                        <th>Categoria</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- SEÇÃO ESTOQUE -->
+        <div class="section">
+            <h2>2. Estoque (InventoryService)</h2>
+            <p class="api-info">Endpoint: GET http://localhost:5002/api/inventory</p>
+            <button onclick="carregarEstoque()">Consultar Estoque</button>
+            <table id="tabela-estoque">
+                <thead>
+                    <tr>
+                        <th>Produto ID</th>
+                        <th>Quantidade Atual</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- SEÇÃO CRIAR PEDIDO -->
+        <div class="section">
+            <h2>3. Operação (OrderService)</h2>
+            <p class="api-info">Aqui ocorre a integração e alteração de dados entre os serviços.</p>
+            <div class="form-group">
+                <input type="number" id="pedido-produto-id" placeholder="ID do Produto">
+                <input type="number" id="pedido-quantidade" placeholder="Quantidade">
+                <button onclick="criarPedido()" style="background-color: #28a745;">Finalizar Pedido</button>
+            </div>
+            <div id="feedback-pedido"></div>
+        </div>
+
+        <!-- SEÇÃO HISTÓRICO -->
+        <div class="section">
+            <h2>4. Histórico de Pedidos</h2>
+            <p class="api-info">Endpoint: GET http://localhost:5003/api/orders</p>
+            <button onclick="carregarPedidos()">Atualizar Histórico</button>
+            <table id="tabela-pedidos">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Produto</th>
+                        <th>Qtd</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const API_PRODUCTS = 'http://localhost:5001/api/products';
+        const API_INVENTORY = 'http://localhost:5002/api/inventory';
+        const API_ORDERS = 'http://localhost:5003/api/orders';
+
+        async function carregarProdutos() {
+            const res = await fetch(API_PRODUCTS);
+            const data = await res.json();
+            const body = document.querySelector('#tabela-produtos tbody');
+            body.innerHTML = data.map(p => `<tr><td>${p.id}</td><td>${p.nome}</td><td>R$ ${p.preco.toFixed(2)}</td><td>${p.categoria}</td></tr>`).join('');
+        }
+
+        async function carregarEstoque() {
+            const res = await fetch(API_INVENTORY);
+            const data = await res.json();
+            const body = document.querySelector('#tabela-estoque tbody');
+            body.innerHTML = data.map(e => `<tr><td>${e.productId}</td><td><b>${e.quantidade}</b> unidades</td></tr>`).join('');
+        }
+
+        async function criarPedido() {
+            const productId = parseInt(document.getElementById('pedido-produto-id').value);
+            const quantity = parseInt(document.getElementById('pedido-quantidade').value);
+            if (!productId || !quantity) return alert('Informe os dados');
+
+            const res = await fetch(API_ORDERS, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId, quantity })
+            });
+
+            if (res.ok) {
+                carregarPedidos();
+                carregarEstoque();
+                document.getElementById('feedback-pedido').innerHTML = '<p style="color: green">Pedido processado! Verifique o histórico abaixo.</p>';
+            }
+        }
+
+        async function carregarPedidos() {
+            const res = await fetch(API_ORDERS);
+            const data = await res.json();
+            const body = document.querySelector('#tabela-pedidos tbody');
+            body.innerHTML = data.sort((a,b) => b.id - a.id).map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.productName}</td>
+                    <td>${p.quantity}</td>
+                    <td>R$ ${p.totalPrice.toFixed(2)}</td>
+                    <td><span class="status ${p.status}">${p.status}</span></td>
+                    <td>${new Date(p.createdAt).toLocaleTimeString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Auto load
+        window.onload = () => {
+            carregarProdutos();
+            carregarEstoque();
+            carregarPedidos();
+        }
+    </script>
+</body>
+</html>
