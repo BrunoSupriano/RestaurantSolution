@@ -3014,11 +3014,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\BrunoSupriano\\Desktop\\backend em c# microserv simples\\RestaurantSolution\\InventoryService\\InventoryService.csproj",
+      "projectUniqueName": "C:\\Users\\BrunoSupriano\\Desktop\\RestaurantSolution\\InventoryService\\InventoryService.csproj",
       "projectName": "InventoryService",
-      "projectPath": "C:\\Users\\BrunoSupriano\\Desktop\\backend em c# microserv simples\\RestaurantSolution\\InventoryService\\InventoryService.csproj",
+      "projectPath": "C:\\Users\\BrunoSupriano\\Desktop\\RestaurantSolution\\InventoryService\\InventoryService.csproj",
       "packagesPath": "C:\\Users\\BrunoSupriano\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\BrunoSupriano\\Desktop\\backend em c# microserv simples\\RestaurantSolution\\InventoryService\\obj\\",
+      "outputPath": "C:\\Users\\BrunoSupriano\\Desktop\\RestaurantSolution\\InventoryService\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\BrunoSupriano\\AppData\\Roaming\\NuGet\\NuGet.Config"

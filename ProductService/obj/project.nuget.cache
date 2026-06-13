@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "4yc02xSSj38=",
+  "dgSpecHash": "cBzUZklGUJg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\BrunoSupriano\\Desktop\\backend em c# microserv simples\\RestaurantSolution\\ProductService\\ProductService.csproj",
+  "projectFilePath": "C:\\Users\\BrunoSupriano\\Desktop\\RestaurantSolution\\ProductService\\ProductService.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\BrunoSupriano\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\BrunoSupriano\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
